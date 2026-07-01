@@ -2,7 +2,7 @@
     // step 1: connect php to mysql database paragonShopDB
     $conn = new mysqli("localhost","root","","rentalKH", 3306);
     if($conn->connect_error){
-        die ("can't connect to paragonShopDB");
+        die ("can't connect to rentaklKH database: " . $conn->connect_error);
     }
     // check if users make a request to backEnd
     // user click signIn button
@@ -10,16 +10,14 @@
         $username = $_POST['username'];
         $password = $_POST['password'];
         $email = $_POST['email'];
-        $confirmPassword = $_POST['confirmpassword'];
+        $confirmPassword = $_POST['confirmPassword'];
         if($password !== $confirmPassword){
-            echo "login sucessful"
-            echo "<a href='login.php'>Back</a>";
-            exit();
-        }else{
-            echo "Password is not matche! ";
-        }
-        $sql = "INSERT into users(name, password) 
-            VALUES('$username','$password')";
+    echo "Password does not match!<br>";
+    echo "<a href='signin.php'>Back</a>";
+    exit();
+}
+        $sql = "INSERT INTO users(name, email, password)
+        VALUES('$username','$email','$password')";
         if(mysqli_query($conn, $sql)){
             header("location: login.php");
             exit();
@@ -64,15 +62,15 @@
                         </div>
                         <div class="form-group mb-3">
                         <label><b>Email</b></label>
-                        <input type="text" class="form-control"  name="email" placeholder="Enter email" required>
+                        <input type="email" class="form-control"  name="email" placeholder="Enter email" required>
                         </div>
                         <div class="form-group mb-3">
                         <label><b>Password</b></label>
-                        <input type="text" class="form-control" name="password" placeholder="Enter password"required>
+                        <input type="password" class="form-control" name="password" placeholder="Enter password"required>
                         </div>
                         <div class="form-group mb-3">
                         <label><b>Confirm Password</b></label>
-                        <input type="text" class="form-control" name="confirmPassword" placeholder="Enter password"required>
+                        <input type="password" class="form-control" name="confirmPassword" placeholder="Enter password"required>
                         </div>
                         
                         <div class="d-grid mb-3">

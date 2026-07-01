@@ -469,14 +469,12 @@
 
     <!-- Sidebar -->
     <aside class="app-sidebar">
-      <a class="logo" href="#">Atelier&nbsp;Folk</a>
+      <a class="logo" href="#">Rental service</a>
       <nav class="side-nav">
-        <a class="active" href="#"><span class="dot"></span> Overview</a>
-        <a href="#"><span class="dot"></span> Orders</a>
-        <a href="#"><span class="dot"></span> Products</a>
-        <a href="#"><span class="dot"></span> Customers</a>
+        <a class="active" href="#"><span class="dot"></span>Overview</a>
+        <a href="Order.php"><span class="dot"></span> Orders</a>
+        <a href="Product.php"><span class="dot"></span> Products</a>
         <a href="#"><span class="dot"></span> Analytics</a>
-        <a href="#"><span class="dot"></span> Settings</a>
       </nav>
       <div class="sidebar-footer">
         <div class="profile-avatar">SK</div>
@@ -498,7 +496,7 @@
         <div class="topbar-actions">
           <input class="search-input" type="search" placeholder="Search orders, products…" />
           <button class="icon-button" type="button">🔔</button>
-          <button class="primary-link" type="button">+ Add Product</button>
+          <a href="#" class="primary-link">Add product</a>
         </div>
       </header>
 
